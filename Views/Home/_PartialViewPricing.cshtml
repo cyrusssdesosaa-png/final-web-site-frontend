@@ -158,7 +158,7 @@
                                         <img class="w-100 mb-3 party-br" src="@sticker" alt="@extra.GAName" />
                                     }
                                     <h3 style="font-size: 20px;color: rgb(239,108,0);">@extra.GAName</h3>
-                                    <h1 class="mb-2"><sup>$</sup>@Money.Display(extra.GAPrice)</h1>
+                                    <div class="h1 mb-2"><sup>$</sup>@Money.Display(extra.GAPrice)</div>
                                     @if (!string.IsNullOrWhiteSpace(extra.GAInclusion))
                                     {
                                         <p class="px-2 mb-0" style="font-size: 16px;color: var(--bs-body-color);">@extra.GAInclusion</p>
@@ -202,7 +202,7 @@
                                     <img class="w-100 mb-3 party-br" src="@Url.Content(item2.PackageImage)" />
                                 }
                                 <h3 style="font-size: 20px;color: rgb(239,108,0);">@item2.PackageName</h3>
-                                <h1><sup>$</sup>@Money.Display(item2.PackagePrice)</h1>
+                                <div class="h1"><sup>$</sup>@Money.Display(item2.PackagePrice)</div>
                                 <ul class="ul-center">
                                     @foreach (var sub in (item2.PackageDescription ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
                                     {
@@ -232,7 +232,7 @@
                                     <img class="w-100 mb-3 party-br" src="@Url.Content(item3.PackageImage)" />
                                 }
                                 <h3 style="font-size: 20px;color: rgb(239,108,0);">@item3.PackageName</h3>
-                                <h1><sup>$</sup>@Money.Display(item3.PackagePrice)</h1>
+                                <div class="h1"><sup>$</sup>@Money.Display(item3.PackagePrice)</div>
                                 <ul class="ul-center">
                                     @foreach (var sub2 in (item3.PackageDescription ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
                                     {

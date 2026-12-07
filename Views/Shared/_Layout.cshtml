@@ -74,9 +74,61 @@
     {
         <link rel="canonical" href="@Seo.CanonicalHref(Context.Request)" />
     }
-    @if (ViewData["Description"] is string pageDescription && pageDescription.Length > 0)
+    @{
+        var seoPath = (Context.Request.Path.Value ?? "/").TrimEnd('/').ToLowerInvariant();
+        if (seoPath.Length == 0) seoPath = "/";
+        var seoDescriptions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["/"] = "Wally Wombats is a safe, colorful indoor playground for kids and families in Las Vegas (North Rainbow), Henderson, and Bullhead City. Play areas, arcade, and birthday parties.",
+            ["/book"] = "Pick a Wally Wombats location to see prices and book your visit or birthday party: North Rainbow (Las Vegas), Henderson, or Bullhead City.",
+            ["/pricing"] = "See Wally Wombats prices for general admission, daily rates, party packages, and memberships at our Las Vegas, Henderson, and Bullhead City indoor playgrounds.",
+            ["/about-us"] = "Meet Wally Wombats, a family-friendly indoor playground built for little adventurers, with safe play spaces, an arcade, and birthday party rooms.",
+            ["/apps"] = "Download the Wally Wombats apps and games for kids, with Wally and his wombat friends.",
+            ["/calendar"] = "See the Wally Wombats events calendar for special events and activities at our Las Vegas, Henderson, and Bullhead City locations.",
+            ["/contact-us"] = "Contact Wally Wombats with questions about visits, birthday parties, or events at our Las Vegas, Henderson, and Bullhead City indoor playgrounds.",
+            ["/faq"] = "Answers to common questions about visiting Wally Wombats: socks, adults, food, parties, pricing, and more.",
+            ["/privacy-policy"] = "Read the Wally Wombats privacy policy and cookie choices.",
+        };
+        string seoDescription;
+        if (ViewData["Description"] is string explicitDescription && explicitDescription.Length > 0)
+        {
+            seoDescription = explicitDescription;
+        }
+        else if (seoDescriptions.TryGetValue(seoPath, out var mappedDescription))
+        {
+            seoDescription = mappedDescription;
+        }
+        else if (seoPath.StartsWith("/locations/") || seoPath.StartsWith("/book/"))
+        {
+            var place = seoPath[(seoPath.LastIndexOf('/') + 1)..].Replace("-", " ");
+            place = System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(place);
+            seoDescription = seoPath.StartsWith("/book/")
+                ? $"See prices and book your visit or birthday party at Wally Wombats {place}. General admission, daily rates, and party packages."
+                : $"Visit Wally Wombats {place}: a safe indoor playground for kids with play structures, an arcade, and birthday parties. Hours, address, and prices.";
+        }
+        else if (seoPath.StartsWith("/friends/"))
+        {
+            seoDescription = "Meet the Wally Wombats friends, the colorful wombat crew kids love at our indoor playgrounds.";
+        }
+        else
+        {
+            seoDescription = "Wally Wombats indoor playground for kids and families in Las Vegas, Henderson, and Bullhead City.";
+        }
+        var seoTitle = (ViewData["Title"] as string ?? "").Trim();
+        var seoFullTitle = seoTitle.Length == 0 ? "Wally Wombats" : seoTitle + " - Wally Wombats";
+        var seoCanonical = Seo.CanonicalHref(Context.Request);
+        var seoIsError = Context.Response.StatusCode >= 400;
+    }
+    @if (!seoIsError)
     {
-        <meta name="description" content="@pageDescription" />
+        <meta name="description" content="@seoDescription" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Wally Wombats" />
+        <meta property="og:title" content="@seoFullTitle" />
+        <meta property="og:description" content="@seoDescription" />
+        <meta property="og:url" content="@seoCanonical" />
+        <meta property="og:image" content="@(Seo.Origin)/img/Header/apple-touch.png" />
+        <meta name="twitter:card" content="summary" />
     }
     @if (ViewData["PrevPath"] is string prevPath)
     {
