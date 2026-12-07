@@ -76,7 +76,7 @@
     color: #ffda3d;
 }
 
-.ww-sec h2 {
+.ww-sec h2, .ww-sec h1 {
     margin: 0 0 14px;
     color: #092e4f;
     font-family: 'Baloo 2', 'Comic Neue', sans-serif;
@@ -110,7 +110,7 @@
     color: #fff;
 }
 
-.ww-sec h2 span {
+.ww-sec h2 span, .ww-sec h1 span {
     color: #ff6500;
 }
 

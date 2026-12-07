@@ -1,6 +1,6 @@
 @model WallyWombatsPublic_MVC.Models.LocationPageViewModel
 @{
-    ViewData["Title"]  = $"{Model.Location.Name} - Wally Wombats";
+    ViewData["Title"]  = Model.Location.Name;
     var hasYouTube     = !string.IsNullOrWhiteSpace(Model.Location.YoutubeUrl);
     var hasMap         = !string.IsNullOrWhiteSpace(Model.Location.MapEmbedUrl);
     var heroUrl        = Model.Location.HeroImageUrl ?? "";
@@ -164,3 +164,22 @@
     </div>
     <script src="~/js/locations-promo.js" defer></script>
 }
+
+@{
+    var ldLocation = Model.Location;
+    var ld = new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = new[] { "LocalBusiness", "AmusementPark" },
+        ["name"] = "Wally Wombats - " + ldLocation.Name,
+        ["url"] = "https://wallywombats.com/locations/" + ldLocation.Slug,
+    };
+    if (!string.IsNullOrWhiteSpace(ldLocation.Address))
+        ld["address"] = ldLocation.Address;
+    if (!string.IsNullOrWhiteSpace(ldLocation.Phone))
+        ld["telephone"] = ldLocation.Phone;
+    if (ldLocation.Latitude is double ldLat && ldLocation.Longitude is double ldLng)
+        ld["geo"] = new Dictionary<string, object?> { ["@type"] = "GeoCoordinates", ["latitude"] = ldLat, ["longitude"] = ldLng };
+    var ldJson = System.Text.Json.JsonSerializer.Serialize(ld).Replace("<", "\\u003C");
+}
+<script type="application/ld+json">@Html.Raw(ldJson)</script>

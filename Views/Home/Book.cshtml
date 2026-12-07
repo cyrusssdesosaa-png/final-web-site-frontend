@@ -1,6 +1,8 @@
 @model HomeModel
 @{
-    ViewData["Title"] = "Pricing";
+    // /book/{slug} sets "Book {location}" in HomeController; only default to Pricing.
+    if (ViewData["Title"] is not string bookTitle || string.IsNullOrWhiteSpace(bookTitle))
+        ViewData["Title"] = "Pricing";
     ViewData["FooterTone"] = "navy";
     var locations = Model.Locations ?? new List<Location>();
     var locationRates = Model.LocationRates ?? new List<LocationPricing>();
@@ -66,7 +68,7 @@
         <div class="ww-admit">
         <div class="ww-center">
             <p class="ww-kicker">Plan your Wally day</p>
-            <h2>General <span>admission</span></h2>
+            <h1 class="h2">General <span>admission</span></h1>
             <p>Whether you are planning a birthday bash or looking for regular playtime, pick the visit that fits your crew.</p>
         </div>
         <div class="ww-book-peek @(bookPics.Count > 0 ? "has-pics" : "")">
