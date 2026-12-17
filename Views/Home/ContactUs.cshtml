@@ -62,11 +62,11 @@
                         </label>
                         @if (!string.IsNullOrWhiteSpace(loc.HoursMonFri))
                         {
-                            <label class="form-label text-center d-block px-4" style="font-family: 'WWFont', serif;color: var(--bs-emphasis-color);font-size: 18px;">Monday - Friday : @loc.HoursMonFri</label>
+                            <label class="form-label text-center d-block px-4" style="font-family: 'WWFont', serif;color: var(--bs-emphasis-color);font-size: 18px;">@loc.WeekdayHoursLongLabel : @loc.HoursMonFri</label>
                         }
                         @if (!string.IsNullOrWhiteSpace(loc.HoursSatSun))
                         {
-                            <label class="form-label text-center d-block px-4" style="font-family: 'WWFont', serif;color: var(--bs-emphasis-color);font-size: 18px;">Saturday - Sunday : @loc.HoursSatSun</label>
+                            <label class="form-label text-center d-block px-4" style="font-family: 'WWFont', serif;color: var(--bs-emphasis-color);font-size: 18px;">@loc.WeekendHoursLongLabel : @loc.HoursSatSun</label>
                         }
                         @if (!string.IsNullOrWhiteSpace(loc.WaiverUrl))
                         {

@@ -180,8 +180,8 @@
                             @if (!string.IsNullOrWhiteSpace(loc.HoursMonFri) || !string.IsNullOrWhiteSpace(loc.HoursSatSun))
                             {
                                 <div class="picker-card__hours">
-                                    <strong>Mon-Fri</strong>@loc.HoursMonFri<br />
-                                    <strong>Sat-Sun</strong>@loc.HoursSatSun
+                                    <strong>@loc.WeekdayHoursLabel</strong>@loc.HoursMonFri<br />
+                                    <strong>@loc.WeekendHoursLabel</strong>@loc.HoursSatSun
                                 </div>
                             }
                             <span class="picker-card__cta">

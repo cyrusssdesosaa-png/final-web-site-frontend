@@ -31,7 +31,8 @@ public static class DemoSeed
         var henderson = Loc("henderson", "Henderson", "611 Mall Ring Circle Henderson, NV 89014", "702-483-5900",
             "https://ecom.roller.app/wallywombatshenderson/buynow/en-us/products", "https://waiver.roller.app/WallyWombatsHenderson", "/img/AOP/ww-006.jpg", 20);
         var bullhead = Loc("bullhead-city", "Bullhead City", "2135 Highway 95, Suite 125, Bullhead City, AZ 86442", "928-235-6858",
-            "https://ecom.roller.app/wallywombatsbullheadcity/buynow/en-us/products", "https://waiver.roller.app/WallyWombatsBullheadCity", "/img/AOP/ww-006.jpg", 30);
+            "https://ecom.roller.app/wallywombatsbullheadcity/buynow/en-us/products", "https://waiver.roller.app/WallyWombatsBullheadCity", "/img/AOP/ww-006.jpg", 30,
+            "10:00 am - 7:00 pm", "10:00 am - 9:00 pm");
         db.Location.AddRange(rainbow, henderson, bullhead);
         db.SaveChanges();
 
@@ -77,14 +78,14 @@ public static class DemoSeed
         db.SaveChanges();
     }
 
-    private static Location Loc(string slug, string name, string address, string phone, string tickets, string waiver, string hero, int sort) => new()
+    private static Location Loc(string slug, string name, string address, string phone, string tickets, string waiver, string hero, int sort, string hoursMonFri = "9:00 am - 9:00 pm", string hoursSatSun = "10:00 am - 9:00 pm") => new()
     {
         Slug = slug,
         Name = name,
         Address = address,
         Phone = phone,
-        HoursMonFri = "9:00 am - 9:00 pm",
-        HoursSatSun = "10:00 am - 9:00 pm",
+        HoursMonFri = hoursMonFri,
+        HoursSatSun = hoursSatSun,
         TicketsUrl = tickets,
         WaiverUrl = waiver,
         HeroImageUrl = hero,

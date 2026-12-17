@@ -46,8 +46,8 @@
             @if (!string.IsNullOrWhiteSpace(Model.Location.HoursMonFri) || !string.IsNullOrWhiteSpace(Model.Location.HoursSatSun))
             {
                 <div class="mt-2">
-                    <strong>Mon-Fri:</strong> @Model.Location.HoursMonFri &nbsp;|&nbsp;
-                    <strong>Sat-Sun:</strong> @Model.Location.HoursSatSun
+                    <strong>@Model.Location.WeekdayHoursLabel:</strong> @Model.Location.HoursMonFri &nbsp;|&nbsp;
+                    <strong>@Model.Location.WeekendHoursLabel:</strong> @Model.Location.HoursSatSun
                 </div>
             }
         </div>
@@ -180,6 +180,9 @@
         ld["telephone"] = ldLocation.Phone;
     if (ldLocation.Latitude is double ldLat && ldLocation.Longitude is double ldLng)
         ld["geo"] = new Dictionary<string, object?> { ["@type"] = "GeoCoordinates", ["latitude"] = ldLat, ["longitude"] = ldLng };
+    var ldHours = ldLocation.SchemaOpeningHours();
+    if (ldHours.Count > 0)
+        ld["openingHours"] = ldHours;
     var ldJson = System.Text.Json.JsonSerializer.Serialize(ld).Replace("<", "\\u003C");
 }
 <script type="application/ld+json">@Html.Raw(ldJson)</script>

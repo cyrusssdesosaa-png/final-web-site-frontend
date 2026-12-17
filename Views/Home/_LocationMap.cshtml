@@ -9,6 +9,8 @@
             loc.Phone,
             loc.HoursMonFri,
             loc.HoursSatSun,
+            loc.WeekdayHoursLabel,
+            loc.WeekendHoursLabel,
             Image = LocationPhotos.CardImage(loc),
             BookUrl = Url.Action("Book", "Home", new { slug = loc.Slug }),
             DirectionsUrl = "/locations/" + loc.Slug,
@@ -25,6 +27,8 @@
             x.Phone,
             x.HoursMonFri,
             x.HoursSatSun,
+            x.WeekdayHoursLabel,
+            x.WeekendHoursLabel,
             x.Image,
             x.BookUrl,
             x.DirectionsUrl,
@@ -74,8 +78,8 @@
         }
         function cardHtml(place) {
             var hours = '';
-            if (place.HoursMonFri) hours += '<p><strong>Mon-Fri</strong> ' + esc(place.HoursMonFri) + '</p>';
-            if (place.HoursSatSun) hours += '<p><strong>Sat-Sun</strong> ' + esc(place.HoursSatSun) + '</p>';
+            if (place.HoursMonFri) hours += '<p><strong>' + esc(place.WeekdayHoursLabel || 'Mon-Fri') + '</strong> ' + esc(place.HoursMonFri) + '</p>';
+            if (place.HoursSatSun) hours += '<p><strong>' + esc(place.WeekendHoursLabel || 'Sat-Sun') + '</strong> ' + esc(place.HoursSatSun) + '</p>';
             var call = place.Phone
                 ? '<a class="ww-btn ww-btn-navy" href="' + esc(telHref(place.Phone)) + '">Call ' + esc(place.Phone) + '</a>'
                 : '';

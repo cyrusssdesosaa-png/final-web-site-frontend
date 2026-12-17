@@ -217,11 +217,11 @@
                     <p>
                         @if (!string.IsNullOrWhiteSpace(loc.HoursMonFri))
                         {
-                            <strong>Mon-Fri</strong> @loc.HoursMonFri<br />
+                            <strong>@loc.WeekdayHoursLabel</strong> @loc.HoursMonFri<br />
                         }
                         @if (!string.IsNullOrWhiteSpace(loc.HoursSatSun))
                         {
-                            <strong>Sat-Sun</strong> @loc.HoursSatSun
+                            <strong>@loc.WeekendHoursLabel</strong> @loc.HoursSatSun
                         }
                     </p>
                     <div class="ww-place-actions">
