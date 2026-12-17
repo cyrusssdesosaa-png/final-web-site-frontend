@@ -126,16 +126,8 @@ public static class DemoSeed
             }
         }
 
-		foreach (var line in new[]
-		{
-			"Special Birthday Chair",
-			"Themed party decorations including balloons, table clothes, plates & napkins, Wally Wombats socks for each child",
-			"Your choice Soda, Lemonade or Fruit Punch + Water for kids",
-			"Pizza",
-			"Wally Wombats invitations",
-			"Up to two adults are included for free with each child's paid admission",
-			"All day playtime at our playground or an experience in our Arcade Room"
-		})
+		// David's Winter Saver "What's included" list (Dec 2026).
+		foreach (var line in WinterSaver.Inclusions)
 		{
 			db.PartyPackage.Add(new PartyPackage
 			{

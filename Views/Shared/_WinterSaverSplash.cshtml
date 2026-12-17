@@ -1,0 +1,76 @@
+@* Winter Saver splash popup: homepage only, once per browser visit (sessionStorage), Dec 15, 2026 - Mar 31, 2027. *@
+@if (WinterSaver.IsActive())
+{
+    <div class="ww-winter-modal" id="wwWinterModal" role="dialog" aria-modal="true" aria-labelledby="wwWinterTitle" hidden>
+        <div class="ww-winter-backdrop" data-winter-close></div>
+        <div class="ww-winter-dialog" role="document">
+            <button type="button" class="ww-winter-close" data-winter-close aria-label="Close Winter Saver Special">&times;</button>
+            <h2 class="ww-sr-only" id="wwWinterTitle">Wally Wombats Winter Saver Deals</h2>
+            <div class="ww-winter-body">
+                <figure class="ww-winter-art">
+                    <picture>
+                        <source type="image/webp" srcset="~/img/promo/winter-saver-deals-800.webp 800w, ~/img/promo/winter-saver-deals.webp 1103w" sizes="(max-width: 860px) 92vw, 520px" />
+                        <img src="~/img/promo/winter-saver-deals.jpg" width="1103" height="1426" decoding="async"
+                             alt="Wally Wombats Winter Saver Deals. Weekdays save $50: Bilby Party $250 now $200 (up to 5 children), Tassie Party $400 now $350 (up to 10 children), Wallaby Party $550 now $500 (up to 15 children), Emu Party $700 now $650 (up to 20 children). Weekend save $100: Bilby Party $350 now $250, Tassie Party $500 now $400, Wallaby Party $650 now $550, Emu Party $800 now $700. $30 additional per child. For more information, please contact Verina at (702) 882-1584 or email events@@wallywombats.com." />
+                    </picture>
+                </figure>
+                <div class="ww-winter-panel">
+                    <img class="ww-winter-panel-head" src="~/img/promo/winter-saver-header.webp" width="1103" height="520" alt="" aria-hidden="true" />
+                    <p class="ww-winter-kicker">Winter Saver Special</p>
+                    <p class="ww-winter-offer"><span>$50 off</span> Weekday parties<br /><span>$100 off</span> Weekend parties</p>
+                    <div class="ww-winter-codes">
+                        <div class="ww-winter-code-card">
+                            <small>Weekdays</small>
+                            <strong>@WinterSaver.WeekdayCode</strong>
+                            <span>Save $50</span>
+                        </div>
+                        <div class="ww-winter-code-card">
+                            <small>Weekends</small>
+                            <strong>@WinterSaver.WeekendCode</strong>
+                            <span>Save $100</span>
+                        </div>
+                    </div>
+                    <p class="ww-winter-note">Enter your promo code at checkout.</p>
+                    <p class="ww-winter-dates">Dec 15, 2026 &ndash; Mar 31, 2027<br /><span>Valid at all 3 locations</span></p>
+                    <a class="ww-winter-book" href="/book">Book Now</a>
+                    <a class="ww-winter-prices" href="/pricing">See party prices</a>
+                    <button type="button" class="ww-winter-later" data-winter-close>No thanks, maybe later</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function () {
+        var modal = document.getElementById('wwWinterModal');
+        if (!modal) return;
+        var key = 'ww_winter_saver_seen';
+        try { if (sessionStorage.getItem(key) === '1') return; } catch (e) { }
+        try { sessionStorage.setItem(key, '1'); } catch (e) { }
+        var lastFocus = null;
+        function open() {
+            lastFocus = document.activeElement;
+            modal.hidden = false;
+            document.documentElement.classList.add('ww-winter-open');
+            var closeBtn = modal.querySelector('.ww-winter-close');
+            if (closeBtn) closeBtn.focus({ preventScroll: true });
+        }
+        function close() {
+            if (modal.hidden) return;
+            modal.hidden = true;
+            document.documentElement.classList.remove('ww-winter-open');
+            if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { } }
+        }
+        modal.querySelectorAll('[data-winter-close]').forEach(function (el) {
+            el.addEventListener('click', close);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' || e.key === 'Esc') close();
+        });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', open);
+        } else {
+            open();
+        }
+    })();
+    </script>
+}

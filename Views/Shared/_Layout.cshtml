@@ -150,6 +150,7 @@
     <link rel="icon" type="image/x-icon" href="~/img/Header/favicon.ico" asp-append-version="true" />
     <link rel="apple-touch-icon" href="~/img/Header/apple-touch.png" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/winter-saver.css" asp-append-version="true" />
     <script>
         (function () {
             if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -269,6 +270,14 @@
             });
         })();
     </script>
+    @{
+        var winterPath = (Context.Request.Path.Value ?? "/").TrimEnd('/').ToLowerInvariant();
+        var winterHome = winterPath.Length == 0 || winterPath == "/home" || winterPath == "/home/index";
+    }
+    @if (winterHome)
+    {
+        <partial name="_WinterSaverSplash" />
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

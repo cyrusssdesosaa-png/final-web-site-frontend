@@ -4,6 +4,7 @@
     if (ViewData["Title"] is not string bookTitle || string.IsNullOrWhiteSpace(bookTitle))
         ViewData["Title"] = "Pricing";
     ViewData["FooterTone"] = "navy";
+    var winterActive = WinterSaver.IsActive();
     var locations = Model.Locations ?? new List<Location>();
     var locationRates = Model.LocationRates ?? new List<LocationPricing>();
     var requested = (ViewData["BookLoc"] as string ?? Context.Request.Query["loc"].ToString() ?? "").Trim();
@@ -207,6 +208,10 @@
                 <button type="button" class="ww-pick-btn" data-day="Weekend">Weekend</button>
             </div>
         </div>
+        @if (winterActive)
+        {
+            <partial name="_WinterSaverStrip" />
+        }
         <div class="ww-parties" data-board="parties">
             @foreach (var bag in locationRates)
             {
@@ -227,7 +232,24 @@
                             <img src="@Url.Content(art)" alt="@party.PackageName" />
                         }
                         <h3>@party.PackageName</h3>
-                        <strong>$@Money.Display(party.PackagePrice)</strong>
+                        @{
+                            var winterSale = winterActive ? WinterSaver.SalePrice(party.PackageCategory, party.PackagePrice) : null;
+                        }
+                        @if (winterSale.HasValue)
+                        {
+                            <div class="ww-winter-price">
+                                <s class="ww-winter-was"><span class="ww-sr-only">Regular price </span>$@Money.Display(party.PackagePrice)</s>
+                                <strong class="ww-winter-now"><span class="ww-sr-only">Winter Saver price </span>$@Money.Display(winterSale.Value)</strong>
+                            </div>
+                            <div class="ww-winter-meta">
+                                <span class="ww-winter-badge">SAVE $@Money.Display(WinterSaver.DiscountFor(party.PackageCategory))</span>
+                                <span class="ww-winter-code">Use code <strong>@WinterSaver.CodeFor(party.PackageCategory)</strong></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <strong>$@Money.Display(party.PackagePrice)</strong>
+                        }
                         <ul class="ww-check">
                             @foreach (var part in (party.PackageDescription ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
                             {
@@ -248,16 +270,7 @@
                 <p class="ww-kicker">Party details</p>
                 <h2>What's included?</h2>
                 <ul class="ww-check">
-                    @{
-                        var included = locationRates
-                            .SelectMany(b => b.PartyPackage ?? new List<PartyPackage>())
-                            .Where(p => p.PackageCategory == "Inclusion")
-                            .Select(p => p.PackageDescription)
-                            .Where(d => !string.IsNullOrWhiteSpace(d))
-                            .Distinct()
-                            .ToList();
-                    }
-                    @foreach (var line in included)
+                    @foreach (var line in WinterSaver.Inclusions)
                     {
                         <li>@line</li>
                     }

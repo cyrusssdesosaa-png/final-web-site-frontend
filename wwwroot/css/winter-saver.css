@@ -1,0 +1,452 @@
+/* Winter Saver Special (Dec 15, 2026 - Mar 31, 2027) */
+
+.ww-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Splash popup ---------- */
+.ww-winter-modal[hidden] {
+    display: none !important;
+}
+
+.ww-winter-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1200; /* above the cookie banner (400) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.ww-winter-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 46, 79, 0.78);
+}
+
+html.ww-winter-open,
+html.ww-winter-open body {
+    overflow: hidden;
+}
+
+.ww-winter-dialog {
+    position: relative;
+    width: min(1040px, 100%);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 5px solid #092e4f;
+    border-radius: 28px;
+    background: #eaf7fd;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    -webkit-overflow-scrolling: touch;
+}
+
+.ww-winter-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    border: 3px solid #092e4f;
+    border-radius: 50%;
+    background: #ffda3d;
+    color: #092e4f;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(9, 46, 79, 0.3);
+}
+
+.ww-winter-close:hover,
+.ww-winter-close:focus-visible {
+    background: #ff6500;
+    color: #fff;
+}
+
+.ww-winter-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.ww-winter-art {
+    margin: 0;
+    padding: 14px;
+    background: #0b8fe0;
+}
+
+.ww-winter-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+}
+
+.ww-winter-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 26px 26px 22px;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    color: #092e4f;
+}
+
+.ww-winter-panel-head {
+    display: none;
+}
+
+.ww-winter-kicker {
+    margin: 0;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 30px;
+    line-height: 1.1;
+    color: #d8202a;
+    text-transform: uppercase;
+}
+
+.ww-winter-offer {
+    margin: 0;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 24px;
+    line-height: 1.25;
+    color: #092e4f;
+}
+
+.ww-winter-offer span {
+    color: #ff6500;
+}
+
+.ww-winter-codes {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+}
+
+.ww-winter-code-card {
+    flex: 1 1 0;
+    max-width: 190px;
+    padding: 8px 10px;
+    border: 3px dashed #092e4f;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.ww-winter-code-card small,
+.ww-winter-code-card span {
+    display: block;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.ww-winter-code-card strong {
+    display: block;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #0b5fc0;
+}
+
+.ww-winter-code-card span {
+    color: #d8202a;
+}
+
+.ww-winter-note {
+    margin: 0;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.ww-winter-dates {
+    margin: 0;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.ww-winter-dates span {
+    font-weight: 700;
+    color: #0b5fc0;
+}
+
+.ww-winter-book {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    min-height: 56px;
+    margin-top: 4px;
+    padding: 10px 34px;
+    border: 3px solid #092e4f;
+    border-radius: 999px;
+    background: #ff6500;
+    color: #fff !important;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 26px;
+    line-height: 1;
+    text-decoration: none !important;
+    box-shadow: 0 6px 0 #b94600;
+    transition: transform .15s ease;
+}
+
+.ww-winter-book:hover,
+.ww-winter-book:focus-visible {
+    transform: translateY(-2px);
+    background: #ff7a1f;
+}
+
+.ww-winter-prices {
+    font-weight: 800;
+    color: #092e4f;
+    text-decoration: underline;
+}
+
+.ww-winter-later {
+    border: 0;
+    background: none;
+    color: #3d5a73;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (min-width: 861px) {
+    /* Fit the whole flyer on common laptop heights without scrolling. */
+    .ww-winter-art img {
+        width: auto;
+        max-width: 100%;
+        max-height: calc(100vh - 80px);
+        max-height: calc(100dvh - 80px);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 860px) {
+    .ww-winter-modal {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .ww-winter-dialog {
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        border-radius: 22px;
+    }
+
+    .ww-winter-body {
+        grid-template-columns: 1fr;
+    }
+
+    .ww-winter-art {
+        padding: 10px;
+    }
+
+    .ww-winter-panel {
+        padding: 16px 16px 18px;
+        gap: 8px;
+    }
+
+    .ww-winter-kicker {
+        font-size: 24px;
+    }
+
+    .ww-winter-offer {
+        font-size: 20px;
+    }
+
+    .ww-winter-code-card strong {
+        font-size: 22px;
+    }
+
+    .ww-winter-book {
+        min-height: 50px;
+        font-size: 22px;
+    }
+}
+
+/* ---------- Promo strip above party packages ---------- */
+.ww-winter-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 980px;
+    margin: 0 auto 18px;
+    padding: 10px 20px 10px 10px;
+    border: 3px solid #092e4f;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #e6f6ff, #ffffff);
+    text-align: left;
+}
+
+.ww-winter-strip-badge {
+    flex: 0 0 auto;
+    width: 170px;
+    height: auto;
+    border-radius: 14px;
+}
+
+.ww-winter-strip-copy p {
+    margin: 0 0 4px;
+}
+
+.ww-winter-strip-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 21px;
+    line-height: 1.2;
+    color: #d8202a;
+}
+
+.ww-winter-strip-codes {
+    font-weight: 700;
+    font-size: 16px;
+    color: #092e4f;
+}
+
+.ww-winter-strip-codes strong {
+    display: inline-block;
+    padding: 0 8px;
+    border: 2px dashed #092e4f;
+    border-radius: 8px;
+    background: #ffda3d;
+    letter-spacing: 1px;
+}
+
+.ww-winter-strip-dates {
+    font-weight: 700;
+    font-size: 14px;
+    color: #0b5fc0;
+}
+
+@media (max-width: 640px) {
+    .ww-winter-strip {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px 14px 14px;
+        gap: 8px;
+    }
+
+    .ww-winter-strip-badge {
+        width: 200px;
+    }
+
+    .ww-winter-strip-title {
+        font-size: 18px;
+    }
+}
+
+/* ---------- Strikethrough party prices ---------- */
+.ww-winter-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    line-height: 1.1;
+}
+
+.ww-winter-was {
+    color: #6b7c8c;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: line-through;
+    text-decoration-color: #d8202a;
+    text-decoration-thickness: 3px;
+}
+
+.ww-winter-was sup {
+    font-size: 0.6em;
+}
+
+.ww-winter-now {
+    color: #d8202a;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.ww-winter-now sup {
+    font-size: 0.55em;
+    top: -0.6em;
+}
+
+.ww-winter-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 6px 0 8px;
+}
+
+.ww-winter-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: #d8202a;
+    color: #fff;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+}
+
+.ww-winter-code {
+    font-size: 13px;
+    font-weight: 700;
+    color: #092e4f;
+}
+
+.ww-winter-code strong {
+    letter-spacing: 0.5px;
+}
+
+.ww-parties .ww-winter-now {
+    font-size: 38px;
+}
+
+.ww-parties .ww-winter-price {
+    margin-bottom: 2px;
+}
+
+@media (max-width: 575px) {
+    .ww-winter-was {
+        font-size: 17px;
+    }
+
+    .ww-winter-now,
+    .ww-parties .ww-winter-now {
+        font-size: 30px;
+    }
+
+    .ww-winter-badge {
+        font-size: 13px;
+        padding: 1px 9px;
+    }
+
+    .ww-winter-code {
+        font-size: 12px;
+    }
+}
+
+/* ---------- What's included (18 items) ---------- */
+.ww-included-list .ww-included-line {
+    margin-bottom: 6px;
+    line-height: 1.35;
+}
